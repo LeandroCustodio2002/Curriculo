@@ -6,8 +6,8 @@ export const profile = {
     initials: 'LC',
     role: 'Desenvolvedor · Back-end & Games',
     photo: 'images/foto2.jpg',
-    /** Imagem ou .gif desenhado em ASCII no banner. */
-    banner: 'images/cowb.gif',
+    /** Imagens ou .gifs desenhados em ASCII no banner; um é sorteado a cada carregamento. */
+    banners: ['images/cowb.gif', 'images/luffy.gif', 'images/gojo.gif', 'images/gon.gif', 'images/itachi.gif'],
     bio: [
         'Olá! Sou Leandro Custódio, Software Engineer com experiência no desenvolvimento de soluções de software e inteligência artificial.',
         'Atualmente, trabalho no Klubi, onde desenvolvo aplicações e soluções envolvendo agentes de IA, LLMs, integrações e sistemas conversacionais. Minha experiência inclui o desenvolvimento de APIs, automações, ferramentas internas e aplicações utilizando tecnologias como TypeScript e Python.',

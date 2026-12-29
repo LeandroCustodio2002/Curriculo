@@ -67,7 +67,7 @@ export function createBannerLayer(
             sampleCtx.drawImage(source.frameAt(time), sx, sy, sw, sh, 0, 0, cols, rows);
             const data = sampleCtx.getImageData(0, 0, cols, rows).data;
 
-            ctx.fillStyle = '#07090c';
+            ctx.fillStyle = '#000';
             ctx.fillRect(0, 0, width, height);
 
             const px = pointer.x - rect.left;

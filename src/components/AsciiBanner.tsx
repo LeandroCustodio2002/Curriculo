@@ -11,7 +11,7 @@ interface AsciiBannerProps {
 
 /**
  * Banner que desenha `src` em ASCII. Enquanto a imagem carrega, ou se o canvas falhar
- * (ex.: site aberto via file://), fica a imagem de fundo definida no CSS.
+ * (ex.: site aberto via file://), fica só o fundo preto.
  */
 export function AsciiBanner({ src, label }: AsciiBannerProps) {
     const containerRef = useRef<HTMLDivElement>(null);
@@ -43,7 +43,7 @@ export function AsciiBanner({ src, label }: AsciiBannerProps) {
                 setReady(true);
             })
             .catch(() => {
-                /* Mantém a imagem de fundo do CSS. */
+                /* Fica só o fundo preto. */
             });
 
         return () => {

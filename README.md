@@ -48,7 +48,7 @@ src/
 public/images/    # imagens servidas como estão
 ```
 
-O conteúdo fica todo em `src/data/`. Para adicionar um projeto, inclua um item em `src/data/projects.ts` e coloque a imagem em `public/images/`. Para trocar o banner, mude o `banner` em `src/data/profile.ts` (aceita `.jpg`, `.png` ou `.gif`).
+O conteúdo fica todo em `src/data/`. Para adicionar um projeto, inclua um item em `src/data/projects.ts` e coloque a imagem em `public/images/`. Os banners ficam na lista `banners` em `src/data/profile.ts` (aceita `.jpg`, `.png` ou `.gif`); a cada carregamento um deles é sorteado.
 
 ## 🌐 Deploy
 
