@@ -2,21 +2,19 @@ import { aboutLinks, profile } from '../data/profile';
 import { asset } from '../lib/asset';
 
 export function About() {
+    const [lead, ...bio] = profile.bio;
+
     return (
         <article className="card about glass" id="about">
-            <div className="about__photo">
-                <img src={asset(profile.photo)} alt={`Foto de ${profile.name}`} width={260} height={260} />
-            </div>
+            <header className="about__header">
+                <div className="about__photo">
+                    <img src={asset(profile.photo)} alt={`Foto de ${profile.name}`} width={260} height={260} />
+                </div>
 
-            <div className="about__text">
-                <p className="eyebrow">{profile.role}</p>
-                <h1>
-                    {profile.name} <span aria-hidden="true">📌</span>
-                </h1>
-
-                {profile.bio.map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
-                ))}
+                <div className="about__identity">
+                    <h1>{profile.name}</h1>
+                    <p className="about__role">{profile.role}</p>
+                </div>
 
                 <div className="about__actions">
                     {aboutLinks.map((link, index) => (
@@ -31,6 +29,14 @@ export function About() {
                         </a>
                     ))}
                 </div>
+            </header>
+
+            <p className="about__lead">{lead}</p>
+
+            <div className="about__bio">
+                {bio.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                ))}
             </div>
         </article>
     );

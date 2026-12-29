@@ -3,9 +3,10 @@
    ========================================================================== */
 :root {
     /* Marca */
-    --accent: #00b8e6;
-    --accent-strong: #0091b8;
-    --accent-contrast: #04121a;
+    /* Âmbar de fósforo (terminal CRT); no tema claro, queimado para manter contraste. */
+    --accent: #a35f00;
+    --accent-strong: #854d00;
+    --accent-contrast: #ffffff;
 
     /* Superfícies (tema claro) */
     --bg: #f4f7fa;
@@ -39,9 +40,9 @@
 }
 
 [data-theme="dark"] {
-    --accent: #22c8f0;
-    --accent-strong: #52d8fb;
-    --accent-contrast: #04121a;
+    --accent: #ffb000;
+    --accent-strong: #ffc640;
+    --accent-contrast: #1a1100;
 
     --bg: #121519;
     --surface: #1b1f26;
@@ -176,15 +177,6 @@ p { text-wrap: pretty; }
 
 .heading span {
     color: var(--text);
-}
-
-.eyebrow {
-    margin-bottom: .35rem;
-    font-size: var(--fs-xs);
-    font-weight: 600;
-    letter-spacing: .14em;
-    text-transform: uppercase;
-    color: var(--accent);
 }
 
 /* ==========================================================================
@@ -459,61 +451,106 @@ p { text-wrap: pretty; }
     box-shadow: var(--shadow-md);
 }
 
+/* Card de apresentação: a foto sai pela borda de cima e fica sobre o banner. */
 .about {
-    display: grid;
-    gap: clamp(1.25rem, 3vw, 2.5rem);
-    margin-top: clamp(-4rem, -8vw, -2.5rem);
-    position: relative;
+    --avatar: clamp(104px, 22vw, 148px);
+
     z-index: 1;
-    box-shadow: var(--shadow-lg);
+    margin-top: clamp(-4rem, -8vw, -2.5rem);
+    padding: 0 clamp(1.5rem, 4vw, 2.75rem) clamp(1.5rem, 4vw, 2.75rem);
+}
+
+.about__header {
+    display: grid;
+    gap: 1.25rem;
 }
 
 .about__photo {
-    display: flex;
-    justify-content: center;
+    width: var(--avatar);
+    margin-top: calc(var(--avatar) / -2);
 }
 
 .about__photo img {
-    width: clamp(120px, 34vw, 190px);
+    width: 100%;
     aspect-ratio: 1;
     border-radius: 50%;
-    border: 5px solid var(--surface);
+    border: 4px solid var(--surface);
     outline: 2px solid var(--accent);
     object-fit: cover;
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--shadow-lg);
 }
 
-.about__text h1 {
-    margin-bottom: .9rem;
-    letter-spacing: -.02em;
+.about__identity h1 {
+    line-height: 1.1;
+    letter-spacing: -.025em;
 }
 
-.about__text p + p {
-    margin-top: .9rem;
-}
-
-.about__text p:not(.eyebrow) {
-    color: var(--text-muted);
-    font-size: var(--fs-sm);
+.about__role {
+    margin-top: .45rem;
+    color: var(--accent);
+    font-weight: 500;
 }
 
 .about__actions {
     display: flex;
     flex-wrap: wrap;
     gap: .75rem;
+}
+
+.about__lead {
+    max-width: 62ch;
+    margin-top: clamp(1.5rem, 3vw, 2rem);
+    font-size: var(--fs-lg);
+    line-height: 1.6;
+}
+
+.about__bio {
     margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+}
+
+.about__bio p {
+    margin-bottom: .9rem;
+}
+
+.about__bio p:last-child {
+    margin-bottom: 0;
 }
 
 @media (min-width: 820px) {
-    .about {
-        grid-template-columns: auto 1fr;
-        align-items: start;
-        padding: clamp(2rem, 3vw, 2.75rem);
+    /* Foto numa linha própria; embaixo, nome à esquerda e botões à direita. */
+    .about__header {
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+            "photo photo"
+            "identity actions";
+        align-items: end;
+        column-gap: 2rem;
     }
 
     .about__photo {
-        position: sticky;
-        top: calc(var(--header-h) + 1.5rem);
+        grid-area: photo;
+    }
+
+    .about__identity {
+        grid-area: identity;
+    }
+
+    .about__actions {
+        grid-area: actions;
+        padding-bottom: .2rem;
+    }
+
+    .about__bio {
+        columns: 2;
+        column-gap: clamp(2rem, 4vw, 3rem);
+    }
+
+    .about__bio p {
+        break-inside: avoid;
     }
 }
 

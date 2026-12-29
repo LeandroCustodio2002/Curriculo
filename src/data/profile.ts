@@ -4,7 +4,7 @@ export const profile = {
     name: 'Leandro de Oliveira Custódio',
     shortName: 'Leandro Custódio',
     initials: 'LC',
-    role: 'Desenvolvedor · Back-end & Games',
+    role: 'Software engineer em IA, back-end e games',
     photo: 'images/foto2.jpg',
     /** Imagens ou .gifs desenhados em ASCII no banner; um é sorteado a cada carregamento. */
     banners: ['images/cowb.gif', 'images/luffy.gif', 'images/gojo.gif', 'images/gon.gif', 'images/itachi.gif'],

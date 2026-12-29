@@ -27,7 +27,7 @@ let teardown: (() => void) | null = null;
 function readAccent(): Rgb {
     const value = getComputedStyle(root).getPropertyValue('--accent').trim();
     const match = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(value);
-    if (!match) return { r: 0, g: 184, b: 230 };
+    if (!match) return { r: 255, g: 176, b: 0 };
     return { r: parseInt(match[1], 16), g: parseInt(match[2], 16), b: parseInt(match[3], 16) };
 }
 
