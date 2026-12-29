@@ -566,11 +566,6 @@ p { text-wrap: pretty; }
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
 }
 
-.grid--tech {
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
-    gap: clamp(.75rem, 2vw, 1.25rem);
-}
-
 .grid--projects {
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
 }
@@ -613,11 +608,46 @@ p { text-wrap: pretty; }
 /* ==========================================================================
    Tecnologias
    ========================================================================== */
-.tech {
+/* Um grupo por linha: nome da área à esquerda, tecnologias à direita. */
+.tech-groups {
+    display: grid;
+}
+
+.tech-group {
+    display: grid;
+    gap: .8rem;
+    padding-block: clamp(1rem, 2.5vw, 1.4rem);
+}
+
+.tech-group + .tech-group {
+    border-top: 1px solid var(--border-color);
+}
+
+.tech-group__name {
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+}
+
+.tech-group__items {
     display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+}
+
+@media (min-width: 820px) {
+    .tech-group {
+        grid-template-columns: 9.5rem 1fr;
+        align-items: center;
+        gap: 1.5rem;
+    }
+}
+
+.tech {
+    display: inline-flex;
     align-items: center;
-    gap: .85rem;
-    padding: .9rem 1rem;
+    gap: .6rem;
+    padding: .5rem 1rem .5rem .65rem;
     border: 1px solid var(--border-color);
     border-radius: var(--radius);
     background-color: var(--surface);
@@ -628,20 +658,35 @@ p { text-wrap: pretty; }
 }
 
 .tech:hover {
-    transform: translateY(-4px);
+    transform: translateY(-3px);
     border-color: var(--accent);
     box-shadow: var(--shadow-md);
 }
 
-.tech img {
-    width: 36px;
-    height: 36px;
-    object-fit: contain;
+.tech img,
+.tech__fa {
+    width: 28px;
+    height: 28px;
     flex-shrink: 0;
+}
+
+.tech img {
+    object-fit: contain;
+}
+
+.tech__fa {
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+    font-size: 1.15rem;
 }
 
 [data-theme="dark"] .tech .is-mono {
     filter: invert(1) brightness(1.6);
+}
+
+[data-theme="dark"] .tech .is-dim {
+    filter: brightness(2.2) saturate(1.2);
 }
 
 /* ==========================================================================
@@ -665,6 +710,7 @@ p { text-wrap: pretty; }
 }
 
 .project__media {
+    position: relative;
     aspect-ratio: 16 / 9;
     background-color: var(--surface-alt);
     overflow: hidden;
@@ -682,16 +728,33 @@ p { text-wrap: pretty; }
     transform: scale(1.04);
 }
 
+/* Tipo do projeto, sobre a imagem. */
+.project__kind {
+    position: absolute;
+    left: .75rem;
+    bottom: .75rem;
+    padding: .2rem .7rem;
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 999px;
+    background-color: rgba(10, 12, 15, .62);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+}
+
 .project__body {
     display: flex;
     flex: 1;
     flex-direction: column;
-    gap: .5rem;
-    padding: 1.25rem;
+    gap: .6rem;
+    padding: 1.25rem 1.25rem 1.4rem;
 }
 
 .project__body h3 {
     font-size: var(--fs-lg);
+    line-height: 1.25;
 }
 
 .project__body p {
@@ -699,8 +762,75 @@ p { text-wrap: pretty; }
     font-size: var(--fs-sm);
 }
 
-.project__body .btn {
+.project__stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    margin-top: .15rem;
+}
+
+.project__stack li {
+    padding: .15rem .6rem;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    color: var(--text-muted);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+}
+
+/* Botões no pé do card, alinhados entre cards de alturas diferentes. */
+.project__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
     margin-top: auto;
+    padding-top: .9rem;
+}
+
+.project__actions .btn {
+    flex: 1 1 auto;
+    min-height: 40px;
+    padding-inline: 1.1rem;
+}
+
+/* Destaque: ocupa a linha inteira; no desktop, imagem à esquerda e texto à direita. */
+.project--featured {
+    grid-column: 1 / -1;
+}
+
+@media (min-width: 900px) {
+    .project--featured {
+        display: grid;
+        grid-template-columns: 1.35fr 1fr;
+    }
+
+    .project--featured .project__media {
+        aspect-ratio: auto;
+        min-height: 100%;
+    }
+
+    .project--featured .project__body {
+        justify-content: center;
+        gap: .8rem;
+        padding: clamp(1.75rem, 3vw, 2.5rem);
+    }
+
+    .project--featured .project__body h3 {
+        font-size: var(--fs-h3);
+    }
+
+    .project--featured .project__body p {
+        font-size: var(--fs-base);
+    }
+
+    .project--featured .project__actions {
+        flex: 0 0 auto;
+        margin-top: .4rem;
+    }
+
+    .project--featured .project__actions .btn {
+        flex: 0 0 auto;
+    }
 }
 
 .projects-status {

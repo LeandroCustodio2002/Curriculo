@@ -24,14 +24,38 @@ export interface Formation {
 
 export interface Technology {
     name: string;
-    image: string;
-    /** Ícone monocromático que precisa inverter de cor no tema escuro. */
+    /** Logo em public/images/tech; sem ele, usa `faIcon`. */
+    image?: string;
+    /** Classe do FontAwesome, para o que não tem logo (ex.: LLMs). */
+    faIcon?: string;
+    /** Logo preto que precisa inverter de cor no tema escuro. */
     mono?: boolean;
+    /** Logo escuro que precisa clarear no tema escuro. */
+    dim?: boolean;
+}
+
+export interface TechGroup {
+    name: string;
+    items: Technology[];
+}
+
+export type ProjectKind = 'Web' | 'IA' | 'Jogo' | 'IoT' | 'Arte ASCII';
+
+/** Como abrir o projeto funcionando: site no ar, vídeo de demonstração ou página do jogo. */
+export interface ProjectDemo {
+    type: 'site' | 'video' | 'game';
+    href: string;
 }
 
 export interface Project {
     name: string;
     description: string;
     image: string;
-    link: string;
+    kind: ProjectKind;
+    stack: string[];
+    /** Repositório no GitHub. */
+    code?: string;
+    demo?: ProjectDemo;
+    /** Aparece primeiro, num card largo. */
+    featured?: boolean;
 }

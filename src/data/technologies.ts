@@ -1,16 +1,60 @@
-import type { Technology } from '../types';
+import type { TechGroup } from '../types';
 
-export const technologies: Technology[] = [
-    { name: 'HTML', image: 'images/html.png' },
-    { name: 'CSS', image: 'images/css.png' },
-    { name: 'Bootstrap', image: 'images/bootstrap.png' },
-    { name: 'JavaScript', image: 'images/javascript.png' },
-    { name: 'PHP', image: 'images/php.png' },
-    { name: 'MySQL', image: 'images/mysql.png' },
-    { name: 'Sass', image: 'images/sass.png' },
-    { name: 'React', image: 'images/react.png' },
-    { name: 'Java', image: 'images/java.png' },
-    { name: 'Godot', image: 'images/godot.png' },
-    { name: 'Unity', image: 'images/unity.png', mono: true },
-    { name: 'GitHub', image: 'images/github.png', mono: true },
+const logo = (name: string) => `images/tech/${name}.svg`;
+
+export const techGroups: TechGroup[] = [
+    {
+        name: 'IA',
+        items: [
+            { name: 'LLMs', faIcon: 'fas fa-brain' },
+            { name: 'Agentes de IA', faIcon: 'fas fa-robot' },
+        ],
+    },
+    {
+        name: 'Linguagens',
+        items: [
+            { name: 'TypeScript', image: logo('typescript') },
+            { name: 'Python', image: logo('python') },
+            { name: 'Java', image: logo('java') },
+            { name: 'JavaScript', image: logo('javascript') },
+            { name: 'C#', image: logo('csharp') },
+            { name: 'C++', image: logo('cplusplus') },
+            { name: 'PHP', image: logo('php') },
+        ],
+    },
+    {
+        name: 'Back-end',
+        items: [
+            { name: 'Node.js', image: logo('nodejs') },
+            { name: 'Spring Boot', image: logo('spring') },
+            { name: 'FastAPI', image: logo('fastapi') },
+            { name: 'MySQL', image: logo('mysql'), dim: true },
+        ],
+    },
+    {
+        name: 'Front-end',
+        items: [
+            { name: 'React', image: logo('react') },
+            { name: 'Three.js', image: logo('threejs'), mono: true },
+            { name: 'HTML', image: logo('html5') },
+            { name: 'CSS', image: logo('css3') },
+            { name: 'Sass', image: logo('sass') },
+            { name: 'Bootstrap', image: logo('bootstrap') },
+        ],
+    },
+    {
+        name: 'Games',
+        items: [
+            { name: 'Godot', image: logo('godot') },
+            { name: 'Unity', image: logo('unity'), mono: true },
+        ],
+    },
+    {
+        name: 'Ferramentas',
+        items: [
+            { name: 'Docker', image: logo('docker') },
+            { name: 'Git', image: logo('git') },
+            { name: 'GitHub', image: logo('github'), mono: true },
+        ],
+    },
 ];
