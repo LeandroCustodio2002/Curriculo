@@ -6,8 +6,11 @@ import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { ProjectsSection } from './components/ProjectsSection';
 import { TechnologiesSection } from './components/TechnologiesSection';
+import { useGlassSheen } from './hooks/useGlassSheen';
 
 export function App() {
+    useGlassSheen();
+
     return (
         <>
             <AsciiField />

@@ -410,13 +410,13 @@ p { text-wrap: pretty; }
 /* ==========================================================================
    Hero / sobre
    ========================================================================== */
+/* O banner começa no topo da página e passa por trás do header fixo. */
 .hero {
     position: relative;
-    padding-top: var(--header-h);
 }
 
 .hero__media {
-    height: clamp(180px, 34vw, 360px);
+    height: calc(clamp(216px, 40.8vw, 432px) + var(--header-h));
     background-color: #000;
     position: relative;
     overflow: hidden;
@@ -681,6 +681,13 @@ p { text-wrap: pretty; }
     text-align: center;
 }
 
+.site-footer__panel {
+    max-width: 560px;
+    margin-inline: auto;
+    padding: clamp(1.5rem, 4vw, 2.25rem);
+    border-radius: var(--radius-lg);
+}
+
 .site-footer__title {
     font-size: var(--fs-lg);
     font-weight: 600;
@@ -730,5 +737,102 @@ p { text-wrap: pretty; }
         animation-duration: .01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: .01ms !important;
+    }
+}
+
+/* ==========================================================================
+   Vidro líquido (estilo macOS)
+   Translúcido, desfoca e satura o que está atrás, com borda iluminada e um
+   reflexo que segue o cursor (--glass-x / --glass-y, via useGlassSheen).
+   ========================================================================== */
+.glass {
+    --glass-bg: rgba(255, 255, 255, .58);
+    --glass-border: rgba(255, 255, 255, .6);
+    --glass-highlight: rgba(255, 255, 255, .8);
+    --glass-shade: rgba(16, 24, 40, .06);
+    --glass-sheen: rgba(255, 255, 255, .45);
+    --glass-shadow: var(--shadow-md);
+
+    position: relative;
+    isolation: isolate;
+    border: 1px solid var(--glass-border);
+    background-color: var(--glass-bg);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    backdrop-filter: blur(22px) saturate(180%);
+    box-shadow:
+        inset 0 1px 0 var(--glass-highlight),
+        inset 0 -1px 0 var(--glass-shade),
+        var(--glass-shadow);
+}
+
+[data-theme="dark"] .glass {
+    --glass-bg: rgba(27, 31, 38, .42);
+    --glass-border: rgba(255, 255, 255, .14);
+    --glass-highlight: rgba(255, 255, 255, .25);
+    --glass-shade: rgba(0, 0, 0, .35);
+    --glass-sheen: rgba(255, 255, 255, .09);
+}
+
+.glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background:
+        radial-gradient(60% 90% at var(--glass-x, 25%) var(--glass-y, 0%), var(--glass-sheen), transparent),
+        linear-gradient(135deg, var(--glass-sheen), transparent 35%, transparent 70%, var(--glass-shade));
+    pointer-events: none;
+}
+
+/* Cards que sobem no hover mantêm a borda iluminada e ganham sombra maior. */
+.glass:is(.card--hover, .tech, .project):hover {
+    --glass-shadow: var(--shadow-lg);
+    border-color: var(--accent);
+    box-shadow:
+        inset 0 1px 0 var(--glass-highlight),
+        inset 0 -1px 0 var(--glass-shade),
+        var(--glass-shadow);
+}
+
+/* Vidro escuro nos dois temas, para conteúdo claro (ex.: header). */
+.glass--dark,
+[data-theme="dark"] .glass--dark {
+    --glass-bg: rgba(18, 21, 25, .5);
+    --glass-border: rgba(255, 255, 255, .12);
+    --glass-highlight: rgba(255, 255, 255, .14);
+    --glass-shade: rgba(0, 0, 0, .35);
+    --glass-sheen: rgba(255, 255, 255, .07);
+}
+
+/* O header continua fixo e só tem borda embaixo. */
+.site-header.glass {
+    --glass-bg: rgba(18, 21, 25, .28);
+    --glass-shadow: 0 8px 24px rgba(0, 0, 0, .18);
+
+    position: fixed;
+    border-width: 0 0 1px;
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    backdrop-filter: blur(12px) saturate(180%);
+    transition: background-color .3s ease;
+}
+
+/* Passado o banner, o vidro escurece para o texto branco continuar legível. */
+.site-header.glass.is-solid {
+    --glass-bg: rgba(18, 21, 25, .72);
+}
+
+.about.glass {
+    --glass-shadow: var(--shadow-lg);
+}
+
+.glass .about__photo img {
+    border-color: var(--glass-border);
+}
+
+/* Sem backdrop-filter, o vidro vira um card opaco comum. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass {
+        background-color: var(--surface);
     }
 }

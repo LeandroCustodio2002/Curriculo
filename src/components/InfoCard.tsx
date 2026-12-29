@@ -19,11 +19,11 @@ export function InfoCard({ icon, title, text, href }: InfoCardProps) {
 
     if (href) {
         return (
-            <a className="card card--hover contact-card" href={href}>
+            <a className="card card--hover contact-card glass" href={href}>
                 {content}
             </a>
         );
     }
 
-    return <div className="card card--hover">{content}</div>;
+    return <div className="card card--hover glass">{content}</div>;
 }

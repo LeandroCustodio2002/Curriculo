@@ -7,7 +7,7 @@ export function TechnologiesSection() {
         <Section id="tecnology" title="Tec" highlight="nologias" emoji="💻" alt>
             <ul className="grid grid--tech">
                 {technologies.map((tech) => (
-                    <li key={tech.name} className="tech">
+                    <li key={tech.name} className="tech glass">
                         <img
                             className={tech.mono ? 'is-mono' : undefined}
                             src={asset(tech.image)}

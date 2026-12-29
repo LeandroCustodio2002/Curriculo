@@ -3,7 +3,7 @@ import { asset } from '../lib/asset';
 
 export function About() {
     return (
-        <article className="card about" id="about">
+        <article className="card about glass" id="about">
             <div className="about__photo">
                 <img src={asset(profile.photo)} alt={`Foto de ${profile.name}`} width={260} height={260} />
             </div>

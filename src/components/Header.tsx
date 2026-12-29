@@ -1,13 +1,16 @@
 import { navLinks, profile } from '../data/profile';
 import { useMobileMenu } from '../hooks/useMobileMenu';
+import { usePastBanner } from '../hooks/usePastBanner';
 import { ThemeToggle } from './ThemeToggle';
 
 export function Header() {
     const menu = useMobileMenu();
+    // Altura do header (--header-h): o vidro escurece quando o banner sai de trás dele.
+    const solid = usePastBanner(64);
 
     return (
         <>
-            <header className="site-header">
+            <header className={solid ? 'site-header glass glass--dark is-solid' : 'site-header glass glass--dark'}>
                 <div className="container site-header__inner">
                     <a className="brand" href="#top">
                         <span className="brand__mark">{profile.initials}</span>

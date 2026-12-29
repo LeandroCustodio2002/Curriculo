@@ -3,7 +3,7 @@ import type { Project } from '../types';
 
 export function ProjectCard({ project }: { project: Project }) {
     return (
-        <article className="project">
+        <article className="project glass">
             <div className="project__media">
                 <img src={asset(project.image)} alt={`Captura de tela do projeto ${project.name}`} loading="lazy" />
             </div>
