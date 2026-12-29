@@ -3,10 +3,10 @@
    ========================================================================== */
 :root {
     /* Marca */
-    /* Âmbar de fósforo (terminal CRT); no tema claro, queimado para manter contraste. */
-    --accent: #a35f00;
-    --accent-strong: #854d00;
-    --accent-contrast: #ffffff;
+    /* Vem da paleta do banner sorteado (src/data/profile.ts); o âmbar é o padrão. */
+    --accent: var(--banner-light-accent, #a35f00);
+    --accent-strong: var(--banner-light-strong, #854d00);
+    --accent-contrast: var(--banner-light-contrast, #ffffff);
 
     /* Superfícies (tema claro) */
     --bg: #f4f7fa;
@@ -40,9 +40,9 @@
 }
 
 [data-theme="dark"] {
-    --accent: #ffb000;
-    --accent-strong: #ffc640;
-    --accent-contrast: #1a1100;
+    --accent: var(--banner-dark-accent, #ffb000);
+    --accent-strong: var(--banner-dark-strong, #ffc640);
+    --accent-contrast: var(--banner-dark-contrast, #1a1100);
 
     --bg: #121519;
     --surface: #1b1f26;

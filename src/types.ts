@@ -1,3 +1,17 @@
+/** Cor de destaque num tema: a cor, a variação do hover e a cor do texto sobre ela. */
+export interface AccentTone {
+    accent: string;
+    strong: string;
+    contrast: string;
+}
+
+/** Banner em ASCII com a paleta tirada da cor que mais chama atenção nele. */
+export interface Banner {
+    src: string;
+    light: AccentTone;
+    dark: AccentTone;
+}
+
 export interface NavLink {
     href: string;
     label: string;
